@@ -1,6 +1,6 @@
 import pickle
 import pytest
-from netaddr import IPAddress, IPNetwork, ZEROFILL
+from netaddr import AddrConversionError, IPAddress, IPNetwork, ZEROFILL
 
 
 def test_ipaddress_v6():
@@ -63,6 +63,12 @@ def test_iterhosts_v6():
 
 def test_ipnetwork_boolean_evaluation_v6():
     assert bool(IPNetwork('::/0'))
+
+
+def test_ipnetwork_short_prefix_to_ipv4_raises_conversion_error():
+    for prefix in ['::/0', '::/95']:
+        with pytest.raises(AddrConversionError):
+            IPNetwork(prefix).ipv4()
 
 
 def test_ipnetwork_slice_v6():
